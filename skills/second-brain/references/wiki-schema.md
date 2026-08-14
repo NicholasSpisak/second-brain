@@ -35,7 +35,7 @@ rest below are OKF's recommended fields plus this schema's own provenance fields
     sources: [source-filename-1.md, source-filename-2.md]
     created: YYYY-MM-DD
     updated: YYYY-MM-DD
-    timestamp: YYYY-MM-DDTHH:MM:SSZ
+    generated: { by: <actor>, at: YYYY-MM-DDTHH:MM:SSZ }
     ---
 
 Field notes:
@@ -49,7 +49,7 @@ Field notes:
   the most relevant `wiki/sources/` filename instead.
 - `tags`, `sources`, `created`, `updated` — unchanged from prior schema versions: topical tags, the
   list of ingested source files this page draws on, and creation/last-update dates.
-- `timestamp` — full ISO 8601 UTC timestamp of the most recent write to this page (finer-grained
+- `generated` — who/what wrote this page and when, per OKF's actor convention (`human:<id>`, `<producer>/<version>`, or `process:<id>` for `by`; an ISO 8601 datetime for `at`). Supersedes the legacy `timestamp` field (finer-grained
   than `updated`, useful for tooling that needs to know write-order within a day).
 
 Use `[[wikilink]]` syntax for all internal links. When you mention a concept, entity, or source that has its own page, link it.

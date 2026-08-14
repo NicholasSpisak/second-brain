@@ -48,7 +48,7 @@ Create a new file in `wiki/sources/` named after the source (slugified). Include
     sources: [original-filename.md]
     created: YYYY-MM-DD
     updated: YYYY-MM-DD
-    timestamp: YYYY-MM-DDTHH:MM:SSZ
+    generated: { by: <actor>, at: YYYY-MM-DDTHH:MM:SSZ }
     ---
 
     # Source Title
@@ -85,7 +85,7 @@ For each entity (person, organization, product, tool) and concept (idea, framewo
 - Read the existing page
 - Add new information from this source
 - Add the source to the `sources:` frontmatter list
-- Update the `updated:` date and `timestamp:` value
+- Update the `updated:` date and `generated.at` value
 - Note any contradictions with existing content, citing both sources
 
 **If no wiki page exists:**
