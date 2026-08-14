@@ -22,14 +22,35 @@ Two special files:
 
 ## Page Format
 
-Every wiki page MUST include YAML frontmatter:
+Every wiki page MUST include OKF-conformant YAML frontmatter (see
+[Open Knowledge Format](https://okf.md/spec/) — `type` is OKF's only strictly-required key; the
+rest below are OKF's recommended fields plus this schema's own provenance fields):
 
     ---
+    type: source | entity | concept | synthesis
+    title: Page Title
+    description: One-line summary of this page's content.
+    resource: source-filename-1.md
     tags: [tag1, tag2]
     sources: [source-filename-1.md, source-filename-2.md]
     created: YYYY-MM-DD
     updated: YYYY-MM-DD
+    timestamp: YYYY-MM-DDTHH:MM:SSZ
     ---
+
+Field notes:
+- `type` — the page's category, matching the subdirectory it lives in (`source`, `entity`,
+  `concept`, or `synthesis`). Required.
+- `title` — the page's Title Case name (matches the `# Heading` and the page's own filename,
+  de-slugified).
+- `description` — a single sentence summarizing what this page covers.
+- `resource` — the primary source this page is about: the original filename in `raw/`, or the
+  original URL if known. For entity/concept/synthesis pages with no single originating source, use
+  the most relevant `wiki/sources/` filename instead.
+- `tags`, `sources`, `created`, `updated` — unchanged from prior schema versions: topical tags, the
+  list of ingested source files this page draws on, and creation/last-update dates.
+- `timestamp` — full ISO 8601 UTC timestamp of the most recent write to this page (finer-grained
+  than `updated`, useful for tooling that needs to know write-order within a day).
 
 Use `[[wikilink]]` syntax for all internal links. When you mention a concept, entity, or source that has its own page, link it.
 
@@ -133,7 +154,7 @@ You have access to these CLI tools — use them when appropriate:
 2. Always update `wiki/index.md` when you create or delete a page.
 3. Always append to `wiki/log.md` when you perform an operation.
 4. Use `[[wikilinks]]` for all internal references. Never use raw file paths in page content.
-5. Every wiki page must have YAML frontmatter with tags, sources, created, and updated fields.
+5. Every wiki page must have YAML frontmatter with type, title, description, resource, tags, sources, created, updated, and timestamp fields.
 6. When new information contradicts existing wiki content, update the wiki page and note the contradiction with both sources cited.
 7. Keep source summary pages factual. Save interpretation and synthesis for concept and synthesis pages.
 8. When asked a question, search the wiki first. Only go to raw sources if the wiki doesn't have the answer.

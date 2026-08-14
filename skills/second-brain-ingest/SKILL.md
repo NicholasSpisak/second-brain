@@ -40,10 +40,15 @@ Before writing anything, share the 3-5 most important takeaways from the source.
 Create a new file in `wiki/sources/` named after the source (slugified). Include:
 
     ---
+    type: source
+    title: Source Title
+    description: One-line summary of what this source is and covers.
+    resource: original-filename.md
     tags: [relevant, tags]
     sources: [original-filename.md]
     created: YYYY-MM-DD
     updated: YYYY-MM-DD
+    timestamp: YYYY-MM-DDTHH:MM:SSZ
     ---
 
     # Source Title
@@ -80,14 +85,16 @@ For each entity (person, organization, product, tool) and concept (idea, framewo
 - Read the existing page
 - Add new information from this source
 - Add the source to the `sources:` frontmatter list
-- Update the `updated:` date
+- Update the `updated:` date and `timestamp:` value
 - Note any contradictions with existing content, citing both sources
 
 **If no wiki page exists:**
 - Create a new page in the appropriate subdirectory:
   - `wiki/entities/` for people, organizations, products, tools
   - `wiki/concepts/` for ideas, frameworks, theories, patterns
-- Include YAML frontmatter with tags, sources, created, and updated fields
+- Include OKF-conformant YAML frontmatter with `type` (`entity` or `concept`, matching the
+  subdirectory), `title`, `description`, `resource` (the originating source's filename), `tags`,
+  `sources`, `created`, `updated`, and `timestamp` fields
 - Write a focused summary based on what this source says about the topic
 
 ### 5. Add wikilinks
